@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soundpick"
+version = "0.1.0"
+description = "Pick the best sound or music for a scene, with ranked backups. CLI, web UI and MCP server."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "soundfile", "pyloudnorm"]
+
+[project.optional-dependencies]
+clap = ["torch", "transformers"]   # real audio<->text matching (recommended)
+mcp = ["mcp"]                      # lets Claude / other AI tools call soundpick
+dev = ["pytest"]
+
+[project.scripts]
+soundpick = "soundpick.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["soundpick*"]

@@ -1,0 +1,9 @@
+{
+  "name": "soundpick",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": { "cpus": 4, "memory": "8gb" },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -e '.[clap,mcp,dev]' && python tests/synth.py demo_sounds",
+  "forwardPorts": [8765],
+  "portsAttributes": { "8765": { "label": "soundpick UI", "onAutoForward": "openBrowser" } },
+  "customizations": { "vscode": { "extensions": ["ms-python.python"] } }
+}

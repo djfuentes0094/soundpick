@@ -1,0 +1,6 @@
+.soundpick/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+demo_sounds/
+assets/

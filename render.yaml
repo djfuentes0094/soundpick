@@ -1,0 +1,21 @@
+# One-click deploy: Render dashboard -> New -> Blueprint -> pick this repo.
+# Runs the picker web page in "hosted" mode: search Freesound, audition, download.
+services:
+  - type: web
+    name: soundpick
+    runtime: python
+    plan: free            # 512 MB: tags + acoustic matching. CLAP needs ~2 GB (a paid plan).
+    buildCommand: pip install .
+    startCommand: soundpick ui --host 0.0.0.0 --no-browser
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: SOUNDPICK_HOSTED
+        value: "1"
+      - key: SOUNDPICK_EMBEDDER
+        value: none
+      - key: FREESOUND_API_KEY
+        sync: false       # Render asks you for it on first deploy
+      - key: SOUNDPICK_PASSWORD
+        sync: false       # the password your browser will ask for
